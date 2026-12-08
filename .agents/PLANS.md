@@ -269,8 +269,7 @@ holes; nothing else moved. The task also read the constraints in
 Inventor from the files of both days, which the package does not record:
 306 each time, none unhealthy, and only the seven that hold the monitors
 differ. That read is a script of the delivery's own, not of
-`vault-cad-tools`. Nothing in this repository had to change. The shared
-clones are behind the checkouts and are brought level on Peter's word.
+`vault-cad-tools`. Nothing in this repository had to change.
 
 The reference route waits as before. What comes next there is Peter's
 choice below: if he checks that pair in, one sign-in and two reads show
