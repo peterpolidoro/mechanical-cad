@@ -256,14 +256,21 @@ solids within 6.3e-11 mm. Nothing in this repository had to change for
 it. That project's plan and history have what the refresh shows of his
 assembly.
 
-**A second refresh waits for the Windows agent** since 2026-12-08: Peter
-changed the way he did the constraints of that assembly in Inventor and
-checked in. The task is on the share (`to-windows/`, 2026-12-08T14:00:59Z):
-read only, the task of 2026-12-07 again with its gate, compared with the
-delivery of 2026-12-07; besides what moved it asks what Inventor says of
-the constraints, which the package does not record. The shared clones
-stay where they are while it is open. When it is delivered: the import
-into the enclosure's checkout on top of the one of 2026-12-07, as then.
+**A second refresh, of a change of constraints**, on 2026-12-08: Peter
+changed how the two monitors are constrained in that assembly's frame and
+checked the frame in; the root got no new version. The same read-only
+task, compared with the delivery of 2026-12-07, was delivered and
+reviewed that day (34 checks, none failed; nothing written to Vault).
+`sync-status` named the frame as newer in Vault and nothing else, the
+import changed that one assembly's records, and the assembly built from
+them is again Inventor's own STEP export, 483 of 483 solids. The two
+monitors moved 5.475 mm and turned half a turn, onto their mounting
+holes; nothing else moved. The task also read the constraints in
+Inventor from the files of both days, which the package does not record:
+306 each time, none unhealthy, and only the seven that hold the monitors
+differ. That read is a script of the delivery's own, not of
+`vault-cad-tools`. Nothing in this repository had to change. The shared
+clones are behind the checkouts and are brought level on Peter's word.
 
 The reference route waits as before. What comes next there is Peter's
 choice below: if he checks that pair in, one sign-in and two reads show

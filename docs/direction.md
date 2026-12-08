@@ -121,9 +121,16 @@ moved, removed and added, three of them new files) and checked it in; a
 read-only task on Windows delivered what changed, the root at its latest
 version and its package; `sync-status` named the changes, `import-snapshot`
 took the package into the project, and the assembly built from the records
-is Inventor's own STEP export of the new version, 483 of 483 solids. Still
-not built: exporting only what changed (the whole root was exported again,
-in under four minutes), and a file that left the closure has not been met.
+is Inventor's own STEP export of the new version, 483 of 483 solids. On
+2026-12-08 a second refresh followed a change of constraints in one
+sub-assembly, checked in without the root: the server gives the root's
+latest version with that child at its latest, one assembly's records
+changed, and the built assembly is Inventor's export again. Still not
+built: exporting only what changed (the whole root was exported again each
+time, in under four minutes), and a file that left the closure has not
+been met. The records hold where things are and not how they are
+constrained; what was changed in the constraints was read in Inventor by a
+script of that delivery.
 
 ## Decided
 
