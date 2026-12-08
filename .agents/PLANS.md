@@ -240,10 +240,35 @@ checks, none failed):
 - A line for the read in `windows/HISTORY.md`, applied as delivered and
   waiting for Peter's commit.
 
-No Windows task is written now. What comes next there is Peter's choice
-below: if he checks that pair in, one sign-in and two reads show what the
-add-in records for the pilot's two relations; if not, the live run as it
-stands, on his word for one request.
+**The first refresh of a mirror after a real change in Vault** (goal 2),
+on 2026-12-07, at Peter's word. The monitors' rail had been placed here as
+a study ("Waiting for Peter"); he then built it in Inventor himself, the
+McMaster parts and the monitor's model converted into native parts
+("Decided" in docs/direction.md), took a tank support frame and two tanks
+out, moved four rails, and checked everything in. A read-only task for
+Windows was delivered and reviewed the same day (24 checks, none failed;
+nothing written to Vault), and the package is imported into the
+enclosure's checkout: `sync-status` named the changes beforehand (two
+assemblies newer, three parts new), the three parts are the files they
+were converted from, the project validates, and the assembly built from
+the records is Inventor's own STEP export of the new version, 483 of 483
+solids within 6.3e-11 mm. Nothing in this repository had to change for
+it. That project's plan and history have what the refresh shows of his
+assembly.
+
+**A second refresh waits for the Windows agent** since 2026-12-08: Peter
+changed the way he did the constraints of that assembly in Inventor and
+checked in. The task is on the share (`to-windows/`, 2026-12-08T14:00:59Z):
+read only, the task of 2026-12-07 again with its gate, compared with the
+delivery of 2026-12-07; besides what moved it asks what Inventor says of
+the constraints, which the package does not record. The shared clones
+stay where they are while it is open. When it is delivered: the import
+into the enclosure's checkout on top of the one of 2026-12-07, as then.
+
+The reference route waits as before. What comes next there is Peter's
+choice below: if he checks that pair in, one sign-in and two reads show
+what the add-in records for the pilot's two relations; if not, the live
+run as it stands, on his word for one request.
 
 **Waiting for Peter**:
 
@@ -274,9 +299,17 @@ stands, on his word for one request.
   add-in's.
 - Which changed file the pilot of a revision publishes
   (`vault-cad-tools/docs/update-step-file-design.md`, section 10).
-- The monitors' mount in the first project, held until he has spoken with
-  the researcher. A picture of the arm he prefers with the monitor on it,
-  in colour, is in that project's ignored `tmp/monitor-mounts/`.
+- The monitors' mount in the first project. He gave the arm up on
+  2026-12-07 (it flexed too much) for a 44 inch rail across the frame with
+  two fixed mounts, the parts ordered. Placed that day as a study in that
+  project's ignored `tmp/monitor-mounts/study-2026-12-07/`, as a scratch
+  project with the supplier's files as supplied parts and three authored
+  assemblies to open in FreeCAD. He built it in Inventor the same day and
+  the mirror was refreshed; what waits for him now is in that project's
+  plan, next work 6: the import to read and commit, two things the fit
+  check finds (each monitor centred on its mount by its body and not by
+  its holes, 5.475 mm; the mounts' keys 2.9 mm inside the rail), and the
+  manual's sources, which are of the assembly before the change.
 - What a part taken out of an assembly file says of where it came from
   (open decision 19), the proposals of 2026-11-18 (open decision 18) and
   the older open decisions, listed under "Open decisions to put to Peter".
@@ -303,8 +336,9 @@ stands, on his word for one request.
 4. Stage 7: everything in it is built, the joints and what uses them as
    a draft. Left: Peter's word on that draft (open decision 21), and then
    the record in the layout, the validator and the flatten step; the fit
-   check over a range run on the monitor's arm, once the arm is a part of
-   the first project with its links as components; views, when something
+   check over a range on a real assembly of the first project (the
+   monitor's arm it was meant for was given up on 2026-12-07); views, when
+   something
    needs a picture by name.
 5. Smaller, none needing a word:
    - a project made of one STEP file saying which way is up
@@ -619,12 +653,18 @@ the record that moved to .agents/HISTORY.md on 2026-11-19, each still open:
   and its part ids changed, so every view is rendered once; that render
   waits for Peter's corrected instructions (`mechanical-docs`, plan, next
   work 1).
-- **The monitors' mount in the first project**, when Peter takes it up
-  again: his measurements of the monitor, the tilt range and the rating of
-  the arm he prefers (McMaster 5537T879), and then the arm as a supplied
-  part placed by an authored assembly, which the layout has had a place for
-  since 2026-11-17. The study of 2026-11-16 is in that project's ignored
-  `tmp/monitor-mounts/`.
+- **The monitors' mount in the first project**, once Peter has looked at
+  the study of 2026-12-07 (that project's ignored
+  `tmp/monitor-mounts/study-2026-12-07/`): what he corrects, his
+  measurement of the monitor's recess. The mount, the tee bracket and
+  the monitor are in Vault since that day, placed by Peter in Inventor,
+  and come back with the refresh of the mirror under `references/`; the
+  study's assemblies can then place those, and the supplier's files need
+  not enter `designs/`. The study was the first
+  use of a supplied part placed by an authored assembly beside a mirrored
+  one, and of an authored assembly that places the mirrored root: both
+  worked as the layout says, with nothing changed here. The arm's study of
+  2026-11-16 is in `tmp/monitor-mounts-prev/` there.
 - **A part that is made, and measured against its STEP file** (goals 9 and
   18): nothing has been made yet.
 - **Before the packages can be offered to Guix itself.** Done on

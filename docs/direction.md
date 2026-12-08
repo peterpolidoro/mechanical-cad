@@ -115,6 +115,16 @@ tools draw with them, and `mechanical-docs` writes a turntable and an
 exploded sequence as video ("Built so far", stage 7). No joints and no
 poses, so no joint in motion.
 
+Since 2026-12-07, goal 2: a mirror was refreshed after a real change in
+Vault. Peter changed the first project's assembly in Inventor (parts
+moved, removed and added, three of them new files) and checked it in; a
+read-only task on Windows delivered what changed, the root at its latest
+version and its package; `sync-status` named the changes, `import-snapshot`
+took the package into the project, and the assembly built from the records
+is Inventor's own STEP export of the new version, 483 of 483 solids. Still
+not built: exporting only what changed (the whole root was exported again,
+in under four minutes), and a file that left the closure has not been met.
+
 ## Decided
 
 - Inventor natives in Vault stay intact and authoritative while they match their
@@ -185,6 +195,12 @@ poses, so no joint in motion.
   unless Peter works on that project again. (2026-11-17)
 - What a picture draws each part with, its finish, is one hand-edited file
   for the whole project, not a file in each part's directory. (2026-11-19)
+- A bought thing may be a native part in Vault, converted from its STEP
+  file in Inventor: Peter did so with the monitor's reference model and
+  placed it in the first project's assembly, after he was told that it is
+  an exception to the rule above and that the part then no longer follows
+  the model. The rule stands for parts designed and made in a repository.
+  (2026-12-07)
 
 ## Repositories
 
