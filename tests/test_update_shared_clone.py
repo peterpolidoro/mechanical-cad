@@ -53,6 +53,27 @@ def test_fast_forward(repos):
     assert U.update(local, shared, upstream_check=False)["result"] == "already current"
 
 
+def test_a_directory_left_empty_goes_and_one_that_holds_something_stays(repos):
+    local, shared = repos
+    U.update(local, shared, upstream_check=False)
+    for name in ("parts/gone/a.txt", "parts/gone/deep/b.txt", "parts/kept/c.txt", "parts/held/d.txt"):
+        (local / name).parent.mkdir(parents=True, exist_ok=True)
+        (local / name).write_text("x\n")
+    run(local, "add", "-A")
+    run(local, "commit", "-q", "-m", "third")
+    U.update(local, shared, upstream_check=False)
+    (shared / ".git" / "info" / "exclude").write_text("*.local\n")
+    (shared / "parts" / "held" / "note.local").write_text("not tracked, ignored on the share\n")
+    run(local, "rm", "-q", "-r", "parts/gone", "parts/held")
+    run(local, "commit", "-q", "-m", "fourth")
+    summary = U.update(local, shared, upstream_check=False)
+    assert (summary["files_removed"], summary["directories_removed"]) == (3, 2)
+    assert not (shared / "parts" / "gone").exists()                       # with the directory inside it
+    assert (shared / "parts" / "kept" / "c.txt").is_file()
+    assert sorted(p.name for p in (shared / "parts" / "held").iterdir()) == ["note.local"]
+    assert run(shared, "status", "--porcelain") == ""
+
+
 def test_refusals(repos, tmp_path):
     local, shared = repos
     with pytest.raises(U.UpdateError, match="not level with its upstream"):

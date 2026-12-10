@@ -861,6 +861,11 @@ the record that moved to .agents/HISTORY.md on 2026-11-19, each still open:
 - **The shared clones the Windows agent syncs from lag behind** until someone
   fast-forwards them after Peter pushes. From Linux this is done with
   `tools/update_shared_clone.py`, never by git commands that write on the
-  mount: a `git fetch` there deleted a ref on 2026-11-10.
+  mount: a `git fetch` there deleted a ref on 2026-11-10. Since 2026-12-10
+  the tool also removes a directory that its removals leave empty, as a
+  checkout does. Git does not see an empty directory, but the validator
+  does: the directory of the part that left the first project stayed in
+  its shared clone without its files, and the clone did not validate.
+  That one and five left by earlier updates were removed by hand that day.
 - **Remotes.** `origin` here and in `mechanical-docs` still points at Codeberg;
   the GitHub remote is `peterpolidoro`. Remotes are Peter's to change.

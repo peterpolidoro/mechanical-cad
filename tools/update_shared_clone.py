@@ -123,18 +123,26 @@ def update(local, shared, upstream_check=True):
             raise UpdateError("the temporary clone is not at the new commit")
         changes = subprocess.run(["git", "-C", str(local), "diff", "--name-status", "--no-renames", "-z", old, new],
                                  capture_output=True, check=True).stdout.decode().split("\0")
-        written = removed = 0
+        written = removed = emptied = 0
         for status, name in zip(changes[0::2], changes[1::2]):
             target = shared / name
             if status == "D":
                 if target.exists():
                     target.unlink()
                     removed += 1
+                    # As a checkout does: a directory the removal leaves empty goes too. Git does not see an
+                    # empty directory, but a tool that reads the working files does: a part's directory without
+                    # its files is a part without its files.
+                    parent = target.parent
+                    while parent != shared and not any(parent.iterdir()):
+                        parent.rmdir()
+                        emptied += 1
+                        parent = parent.parent
             else:
                 put(target, (clone / name).read_bytes())
                 written += 1
         put(shared / ".git" / "index", (clone / ".git" / "index").read_bytes())
-        summary.update(files_written=written, files_removed=removed)
+        summary.update(files_written=written, files_removed=removed, directories_removed=emptied)
 
     # 5. read-only verification
     if git(shared, "rev-parse", "HEAD") != new:
