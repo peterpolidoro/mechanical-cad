@@ -125,12 +125,21 @@ is Inventor's own STEP export of the new version, 483 of 483 solids. On
 2026-12-08 a second refresh followed a change of constraints in one
 sub-assembly, checked in without the root: the server gives the root's
 latest version with that child at its latest, one assembly's records
-changed, and the built assembly is Inventor's export again. Still not
-built: exporting only what changed (the whole root was exported again each
-time, in under four minutes), and a file that left the closure has not
-been met. The records hold where things are and not how they are
+changed, and the built assembly is Inventor's export again. On 2026-12-10
+a third refresh followed a larger change: seven files new to the closure,
+one that left it, four at new versions, one of them with the shape it had.
+`import-snapshot --remove-missing` took the part that left out of the
+project, which was the first time; the validator then held the project's
+finishes to the parts that are left. One of the new files is a part
+designed in the project's repository, converted in Inventor from its STEP
+file and mirrored back from Vault: the same solid, to 4 parts in 10^12 of
+its volume. The built assembly is Inventor's export, 523 of 523 solids.
+Pictures of that state were drawn with Blender the same day, for a
+researcher to judge a placement by. Still not built: exporting only what
+changed (the whole root was exported again each time, in under four
+minutes). The records hold where things are and not how they are
 constrained; what was changed in the constraints was read in Inventor by a
-script of that delivery.
+script of each delivery.
 
 ## Decided
 

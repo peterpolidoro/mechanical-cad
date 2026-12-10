@@ -275,6 +275,46 @@ Inventor from the files of both days, which the package does not record:
 differ. That read is a script of the delivery's own, not of
 `vault-cad-tools`. Nothing in this repository had to change.
 
+**A third refresh, of parts added and one taken out**, on 2026-12-10:
+Peter placed the first project's bowl sheet in Inventor, built what
+carries it and checked in. The same read-only task, compared with the
+delivery of 2026-12-08, was delivered and reviewed that day (36 checks,
+none failed; nothing written to Vault). Seven files were new, all native
+parts, the bowl sheet among them as a converted body and not as a
+referenced STEP file; one file had left the closure; four had new
+versions. `sync-status` named all of that; `import-snapshot
+--remove-missing` took the part that left out of the project, for the
+first time; the assembly built from the records is Inventor's own STEP
+export, 523 of 523 solids. What it showed here:
+
+- **A part that leaves breaks the project's finishes**: `finishes.toml`
+  still named it, and the validator refuses a finish for a part the
+  project does not have. The line was taken out by hand. The import does
+  not say that a file outside `references/` names what it removes; the
+  first project's `assembly/` sheets name the part as well and nothing
+  holds them to the mirror.
+- **A designed part came back from Vault as a mirrored one.** The project
+  now has the sheet twice, `designs/parts/bowl-sheet` and
+  `references/parts/bowls`, and nothing records that they are one thing
+  or says when they stop being the same solid. They were compared by
+  hand (volume, faces, centre of mass).
+- **Pictures of a part of an assembly.** `mechanical-docs`' `still.py`
+  draws a scene or one sub-assembly and cannot leave parts out. What was
+  wanted lay in two sub-assemblies and behind the enclosure's panels, so
+  two scenes were cut down from the flattened one by a script of the
+  session (kept beside the pictures in the project's ignored
+  `.cache/pictures/2026-12-10-for-the-researcher/how-made/`), and each
+  needed a mesh stage of its own, because the mesh receipt is bound to
+  the scene's hash. The same for the section: `section.py` draws a
+  component of the project, and a scratch project with one authored
+  assembly was made for it. Wanted: a picture and a section of named
+  occurrences of an assembly, without a second scene.
+- **Outlines.** Line Art drew the T-slotted rails black, their many
+  edges run together; the pictures were made without lines.
+- **An SVG to send.** ImageMagick's own SVG reader draws a path of two
+  separate lines with a third between them; Typst (`typst compile` of a
+  page that holds the image) makes the PNG as the drawing is.
+
 The reference route waits as before. What comes next there is Peter's
 choice below: if he checks that pair in, one sign-in and two reads show
 what the add-in records for the pilot's two relations; if not, the live
