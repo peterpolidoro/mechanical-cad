@@ -141,6 +141,10 @@ that day:
   state and the questions for the researcher. All of them follow from one
   file of numbers there (`studies/bowls/`), so that the researcher's
   answers are a change of numbers and one command.
+  Since 2026-12-10 there are also six bowls formed in one sheet and the
+  mould for it, a plate with six cavities built against the sheet's solid
+  (`studies/bowl-sheet/` there), which Peter asked for as STEP files to try
+  spacings with in the Inventor model.
 
 **Waiting for the Windows agent**, which Peter starts. The task of
 2026-11-18 was delivered on 2026-11-20 and reviewed that day (56 checks,
@@ -707,6 +711,20 @@ the record that moved to .agents/HISTORY.md on 2026-11-19, each still open:
 
 ## Known limits of what was built
 
+- **`fit_check.py` called an interference a contact** on 2026-12-10. The
+  first project's bowl sheet as drawn, laid into its mould, which is 0.5 %
+  larger, stands up to half a millimetre in the walls of the outer
+  cavities: a point there is inside both solids, and what the two share
+  within a 6 mm block round it is 20.55 mm3. FreeCAD's `common` of the two
+  whole solids is empty (build123d's `intersect` returns nothing), and the
+  check, which takes the common volume of a pair at distance zero, reported
+  one contact and no interference. The two solids also share a plane, the
+  flange's underside on the mould's upper face. To reproduce: an assembly
+  that places `bowl-sheet` and `bowl-sheet-mould` of that project at the
+  same origin, and `make fit`. Not fixed. A pair at distance zero with no
+  common volume is not known to be a contact until something else has
+  looked: points of one solid inside the other, or the common taken block
+  by block.
 - The validator has been run on two projects: the fixture and the converted
   enclosure. The tolerances for comparing geometry facts are provisional (one
   kernel version).
